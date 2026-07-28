@@ -1,3 +1,4 @@
+![Chronos CI](https://github.com/Mithijain22/chronos/actions/workflows/ci.yml/badge.svg)
 # Chronos — a from-scratch Raft-based distributed job scheduler
 
 A distributed job scheduler in Java where the cluster-coordination layer is a genuine, from-scratch implementation of the Raft consensus algorithm (leader election, log replication, commit safety) — not a wrapper around etcd or ZooKeeper. Workers pull jobs from a Raft-replicated queue; job state survives leader failure, worker failure, and network partitions with zero data loss and no duplicate execution, verified by an automated test suite (with CI running it on every push), a real multi-process chaos run, a throughput/latency benchmark, and manual end-to-end verification through the live dashboard on real hardware.
