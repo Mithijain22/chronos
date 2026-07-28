@@ -1,0 +1,17 @@
+# Build output
+out/
+
+# Runtime data directories created by run-cluster.sh / run-chaos-smoke-test.sh / benchmark
+data/
+data-smoke*/
+data-bench*/
+
+# Process logs
+*.log
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+*.iml
+.idea/

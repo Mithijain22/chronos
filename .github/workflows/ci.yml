@@ -1,0 +1,49 @@
+name: Chronos CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    name: Build + test (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [ 17, 21 ]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Make scripts executable
+        run: chmod +x build.sh run-tests.sh run-chaos-smoke-test.sh run-cluster.sh run-worker.sh
+
+      - name: Build
+        run: ./build.sh
+
+      - name: Run in-memory correctness suite (Phases 1-6)
+        run: ./run-tests.sh
+
+      - name: Run real multi-process chaos suite (Phase 9)
+        run: ./run-chaos-smoke-test.sh
+
+      - name: Upload process logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chronos-logs-jdk${{ matrix.java }}
+          path: |
+            data-smoke*/*.log
+          if-no-files-found: ignore

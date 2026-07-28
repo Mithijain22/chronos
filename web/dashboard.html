@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chronos — Raft Job Scheduler</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>Chronos <span class="subtitle">— from-scratch Raft job scheduler</span></h1>
+    <div class="controls">
+      <input id="jobPayload" type="text" placeholder="job payload, e.g. 'render-frame-42'" />
+      <button id="submitJobBtn">Submit Job</button>
+      <span class="divider"></span>
+      <button id="partitionBtn" class="danger">Partition Cluster</button>
+      <button id="healBtn" class="safe" disabled>Heal Partition</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="clusterView">
+      <h2>Cluster <span class="hint">(click a node to kill/restart its process)</span></h2>
+      <div id="nodes" class="nodes"></div>
+    </section>
+
+    <section id="logView">
+      <h2>Replicated Log <span class="hint">(green = committed, grey = uncommitted)</span></h2>
+      <div id="logRows" class="log-rows"></div>
+    </section>
+
+    <section id="jobBoard">
+      <h2>Job Board</h2>
+      <div class="kanban">
+        <div class="column" data-state="PENDING"><h3>Pending</h3><div class="cards" id="col-PENDING"></div></div>
+        <div class="column" data-state="ASSIGNED"><h3>Assigned</h3><div class="cards" id="col-ASSIGNED"></div></div>
+        <div class="column" data-state="RUNNING"><h3>Running</h3><div class="cards" id="col-RUNNING"></div></div>
+        <div class="column" data-state="COMPLETED"><h3>Completed</h3><div class="cards" id="col-COMPLETED"></div></div>
+        <div class="column" data-state="FAILED"><h3>Failed</h3><div class="cards" id="col-FAILED"></div></div>
+      </div>
+    </section>
+
+    <section id="workerView">
+      <h2>Workers</h2>
+      <div id="workers" class="workers"></div>
+    </section>
+  </main>
+
+  <footer id="statusLine">connecting...</footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
